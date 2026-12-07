@@ -1,4 +1,9 @@
 {
-  "productos": [],
-  "precioTotal": 0
+  "productos": [
+    {
+      "id": "0.8297647430753642",
+      "cant": 1
+    }
+  ],
+  "precioTotal": 1200
 }

@@ -27,3 +27,8 @@ app.use(controladorError.get404);
 
 // Inicio mi servidor en el puerto 3000.
 app.listen(3000);
+// Le paso la ruta actual a todas mis vistas
+app.use((req, res, next) => {
+    res.locals.ruta = req.path;
+    next();
+});
