@@ -1,0 +1,18 @@
+<%- include('../includes/head.ejs') %>
+</head>
+<body>
+  <%- include('../includes/navegacion.ejs') %>
+  <main>
+    <!-- Presento los datos completos del producto que seleccioné. -->
+    <article class="card producto-item">
+      <h1><%= producto.titulo %></h1>
+      <div class="card__image"><img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"></div>
+      <h2>$<%= producto.precio %></h2>
+      <p><%= producto.descripcion %></p>
+      <form action="/agregar-al-carrito" method="POST">
+        <input type="hidden" name="idProducto" value="<%= producto.id %>">
+        <button class="btn" type="submit">Agregar al Carrito</button>
+      </form>
+    </article>
+  </main>
+<%- include('../includes/end.ejs') %>
