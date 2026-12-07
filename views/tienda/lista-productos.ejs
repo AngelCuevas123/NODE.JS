@@ -3,22 +3,21 @@
 <body>
   <%- include('../includes/navegacion.ejs') %>
   <main>
+    <h1>Todos los productos</h1>
     <% if (prods.length > 0) { %>
       <div class="grid">
-        <% for (let producto of prods) { %>
+        <% for (const producto of prods) { %>
           <article class="card producto-item">
-            <header class="card__header">
-              <h1 class="producto__titulo"><%= producto.titulo %></h1>
-            </header>
-            <div class="card__image">
-              <img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>">
-            </div>
+            <header class="card__header"><h2 class="producto__titulo"><%= producto.titulo %></h2></header>
+            <div class="card__image"><img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"></div>
             <div class="card__content">
               <h2 class="producto__precio">$<%= producto.precio %></h2>
               <p class="producto__descripcion"><%= producto.descripcion %></p>
             </div>
             <div class="card__actions">
-              <form action="/agregar-al-carrito" method="POST">
+              <a href="/productos/<%= producto.id %>" class="btn">Detalles</a>
+              <form action="/carrito" method="POST">
+                <input type="hidden" name="idProducto" value="<%= producto.id %>">
                 <button class="btn" type="submit">Agregar al Carrito</button>
               </form>
             </div>
@@ -26,7 +25,7 @@
         <% } %>
       </div>
     <% } else { %>
-      <h1>No hay productos que mostrar!</h1>
+      <h2>No hay productos que mostrar.</h2>
     <% } %>
   </main>
 <%- include('../includes/end.ejs') %>
