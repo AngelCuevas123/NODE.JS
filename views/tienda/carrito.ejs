@@ -4,5 +4,24 @@
   <%- include('../includes/navegacion.ejs') %>
   <main>
     <h1>Su Carrito</h1>
+    <% if (productos.length > 0) { %>
+      <div class="grid">
+        <% for (const producto of productos) { %>
+          <article class="card producto-item">
+            <h2><%= producto.datosProducto.titulo %></h2>
+            <p>Precio: $<%= producto.datosProducto.precio %></p>
+            <p>Cantidad: <%= producto.cant %></p>
+            <p>Subtotal: $<%= (Number(producto.datosProducto.precio) * producto.cant).toFixed(2) %></p>
+            <form action="/eliminar-articulo-carrito" method="POST">
+              <input type="hidden" name="idProducto" value="<%= producto.datosProducto.id %>">
+              <button class="btn" type="submit">Eliminar del Carrito</button>
+            </form>
+          </article>
+        <% } %>
+      </div>
+      <h2>Precio Total: $<%= Number(precioTotal).toFixed(2) %></h2>
+    <% } else { %>
+      <h2>No hay productos en el carrito.</h2>
+    <% } %>
   </main>
 <%- include('../includes/end.ejs') %>
