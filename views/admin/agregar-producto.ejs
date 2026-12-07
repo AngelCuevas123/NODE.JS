@@ -4,24 +4,30 @@
 <body>
   <%- include('../includes/navegacion.ejs') %>
   <main>
-    <form class="forma-producto" action="/admin/producto" method="POST">
+    <h1><%= editando ? 'Editar Producto' : 'Agregar Producto' %></h1>
+
+    <!-- Utilizo este mismo formulario para agregar o editar un producto. -->
+    <form class="forma-producto" action="/admin/<%= editando ? 'editar-producto' : 'producto' %>" method="POST">
+      <% if (editando) { %>
+        <input type="hidden" name="idProducto" value="<%= producto.id %>">
+      <% } %>
       <div class="form-control">
-        <label for="titulo">Titulo</label>
-        <input type="text" name="titulo" id="titulo">
+        <label for="titulo">Título</label>
+        <input type="text" name="titulo" id="titulo" value="<%= producto.titulo || '' %>" required>
       </div>
       <div class="form-control">
         <label for="urlImagen">URL Imagen</label>
-        <input type="text" name="urlImagen" id="urlImagen">
+        <input type="text" name="urlImagen" id="urlImagen" value="<%= producto.urlImagen || '' %>" required>
       </div>
       <div class="form-control">
         <label for="precio">Precio</label>
-        <input type="number" name="precio" id="precio" step="0.01">
+        <input type="number" name="precio" id="precio" step="0.01" min="0" value="<%= producto.precio || '' %>" required>
       </div>
       <div class="form-control">
-        <label for="descripcion">Descripcion</label>
-        <textarea name="descripcion" id="descripcion" rows="5"></textarea>
+        <label for="descripcion">Descripción</label>
+        <textarea name="descripcion" id="descripcion" rows="5" required><%= producto.descripcion || '' %></textarea>
       </div>
-      <button class="btn" type="submit">Agregar Producto</button>
+      <button class="btn" type="submit"><%= editando ? 'Actualizar Producto' : 'Agregar Producto' %></button>
     </form>
   </main>
 <%- include('../includes/end.ejs') %>
