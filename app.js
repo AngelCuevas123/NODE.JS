@@ -3,29 +3,27 @@ const express = require('express');
 const bodyParser = require('body-parser');
 
 const controladorError = require('./controllers/error');
-const adminRoutes = require('./routes/admin');
-const tiendaRoutes = require('./routes/tienda');
+const rutasAdmin = require('./routes/admin');
+const rutasTienda = require('./routes/tienda');
 
 const app = express();
 
+// Configuro EJS para poder utilizar mis vistas.
 app.set('view engine', 'ejs');
 app.set('views', 'views');
 
+// Permito recibir los datos que envío desde mis formularios.
 app.use(bodyParser.urlencoded({ extended: false }));
+
+// Hago pública la carpeta donde guardo mis archivos CSS e imágenes.
 app.use(express.static(path.join(__dirname, 'public')));
 
-//  asi jalan con la 6 antes de usar controladorError y adminRoutes
-// const adminData = require('./routes/admin');
-// app.use('/admin', adminData.routes);
-app.use('/admin', adminRoutes);
-app.use(tiendaRoutes);
+// Registro primero las rutas de administración y después las de la tienda.
+app.use('/admin', rutasAdmin);
+app.use(rutasTienda);
 
-// app.use((req, res, next) => {
-//   res.status(404).render('404', {
-//     pageTitle: 'Pagina no encontrada',
-//     path: '',
-//   });
-// });
+// Si ninguna ruta coincide, muestro mi página de error 404.
 app.use(controladorError.get404);
 
+// Inicio mi servidor en el puerto 3000.
 app.listen(3000);
