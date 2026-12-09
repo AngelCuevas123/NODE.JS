@@ -6,7 +6,15 @@ const router = express.Router();
 const productos = [];
 
 router.get('/agregar-producto', controladorAdmin.getAgregarProducto);
-router.post('/agregar-producto', controladorAdmin.postAgregarProducto);
+router.post('/agregar-producto', (req, res, next) => {
+  productos.push({
+    titulo: req.body.titulo,
+    urlImagen: req.body.urlImagen,
+    descripcion: req.body.descripcion,
+    precio: Number(req.body.precio)
+  });
+  controladorAdmin.postAgregarProducto(req, res, next);
+});
 router.get('/productos', controladorAdmin.getProductos);
 router.get('/editar-producto/:idProducto', controladorAdmin.getEditarProducto);
 router.post('/editar-producto', controladorAdmin.postEditarProducto);
