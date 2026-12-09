@@ -3,6 +3,7 @@
 <main class="contenedor">
 <section class="hero"><p class="etiqueta">Catalogo</p><h1>Encuentra tu siguiente producto</h1><p>Esta tienda muestra informacion guardada desde el servidor en un archivo JSON.</p><a class="boton boton-secundario" href="/productos">Ver todos los productos</a></section>
 <div class="titulo-seccion"><div><p class="etiqueta">Seleccion</p><h2>Productos disponibles</h2></div><a href="/productos">Ver catalogo completo</a></div>
+<p class="nota">Registros compartidos en memoria desde la ruta de administracion: <%= productosEnMemoria.length %>.</p>
 <% if (productos.length > 0) { %>
 <section class="rejilla">
 <% productos.forEach((producto) => { %>
