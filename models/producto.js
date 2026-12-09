@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ruta = path.join(path.dirname(process.mainModule.filename), 'datos', 'productos.json');
+const ruta = path.join(__dirname, '..', 'datos', 'productos.json');
 
 const getProductosDesdeArchivo = (cb) => {
   fs.readFile(ruta, (error, contenido) => {
