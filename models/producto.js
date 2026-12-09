@@ -1,51 +1,37 @@
-const fs = require('fs');
+const fs = require('fs/promises');
 const path = require('path');
+const archivo = path.join(__dirname, '..', 'datos', 'productos.json');
 
-// ruta donde se guardan los productos en json
-const ruta = path.join(
-  path.dirname(require.main.filename),
-  'datos',
-  'productos.json'
-);
+async function leer() {
+  try { return JSON.parse(await fs.readFile(archivo, 'utf8')); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+}
+async function escribir(productos) {
+  await fs.mkdir(path.dirname(archivo), { recursive: true });
+  await fs.writeFile(archivo, JSON.stringify(productos, null, 2), 'utf8');
+}
 
-// leo el archivo si existe, si no mando arreglo vacio
-const getProductosDesdeArchivo = (cb) => {
-  fs.readFile(ruta, (err, fileContent) => {
-    if (err) {
-      cb([]);
-    } else {
-      cb(JSON.parse(fileContent));
-    }
-  });
-};
-
-module.exports = class Producto {
-  //asi jalan con la 7, solo guardaba el titulo
-  // constructor(titulo) {
-  //   this.titulo = titulo;
-  // }
-
-  // ahora ya guardo imagen, descripcion y precio tambien
-  constructor(titulo, urlImagen, descripcion, precio) {
+class Producto {
+  constructor(titulo, imagen, descripcion, precio) {
+    this.id = Date.now().toString() + Math.random().toString(16).slice(2, 6);
     this.titulo = titulo;
-    this.urlImagen = urlImagen;
+    this.imagen = imagen;
     this.descripcion = descripcion;
-    this.precio = precio;
+    this.precio = Number(precio);
   }
-
-  // agrego el producto nuevo y reescribo el json
-  guardar() {
-    getProductosDesdeArchivo((productos) => {
-      productos.push(this);
-      fs.writeFile(ruta, JSON.stringify(productos), (err) => {
-        if (err) {
-          console.log(err);
-        }
-      });
-    });
+  static async obtenerTodos() { return leer(); }
+  static async agregar(datos) {
+    const productos = await leer();
+    const nuevo = new Producto(datos.titulo, datos.imagen, datos.descripcion, datos.precio);
+    productos.push(nuevo);
+    await escribir(productos);
+    return nuevo;
   }
-
-  static mostrarTodo(cb) {
-    getProductosDesdeArchivo(cb);
+  static async eliminar(id) {
+    const productos = await leer();
+    const restantes = productos.filter((producto) => producto.id !== id);
+    await escribir(restantes);
+    return restantes.length !== productos.length;
   }
-};
+}
+module.exports = Producto;
