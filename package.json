@@ -1,19 +1,17 @@
 {
-  "name": "nodejscuevas",
+  "name": "tienda-node-html",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tienda sencilla con Node.js, Express y HTML",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
-  "keywords": [],
+  "keywords": ["node", "express", "html"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "body-parser": "^2.4.0",
-    "ejs": "^7.0.2",
     "express": "^5.3.0"
   },
   "devDependencies": {
