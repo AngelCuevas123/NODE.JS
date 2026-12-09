@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const Producto = require('./producto');
-const rutaCarrito = path.join(path.dirname(process.mainModule.filename), 'datos', 'carrito.json');
+const rutaCarrito = path.join(__dirname, '..', 'datos', 'carrito.json');
 
 const leerCarrito = (cb) => {
   fs.readFile(rutaCarrito, (error, contenido) => {
