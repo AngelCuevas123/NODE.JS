@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Tiendita</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/js/tienda.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/">Mi Tiendita</a>
+    <nav><a href="/">Tienda</a><a href="/admin.html">Administrar</a><a href="/pedidos.html">Pedidos</a></nav>
+  </header>
+  <main class="contenedor">
+    <section class="presentacion">
+      <div><p class="etiqueta">COMPRA LOCAL</p><h1>Encuentra algo que te guste.</h1><p>Revisa los productos disponibles y arma tu pedido.</p></div>
+      <div class="bolsa">🛍️</div>
+    </section>
+    <section class="seccion">
+      <div class="encabezado-seccion"><div><p class="etiqueta">CATALOGO</p><h2>Productos disponibles</h2></div><span id="contador" class="contador">0 productos</span></div>
+      <div id="catalogo" class="catalogo"><p class="mensaje">Cargando productos...</p></div>
+    </section>
+    <section class="seccion carrito-seccion">
+      <p class="etiqueta">TU COMPRA</p><h2>Carrito de compras</h2>
+      <div id="carrito" class="carrito-vacio">Todavia no agregas productos.</div>
+      <div class="total-linea"><strong>Total: <span id="total">$0.00</span></strong></div>
+      <form id="form-pedido" class="formulario pedido-form">
+        <label>Nombre<input name="cliente" required placeholder="Tu nombre"></label>
+        <label>Direccion de entrega<input name="direccion" required placeholder="Calle y numero"></label>
+        <button type="submit">Confirmar pedido</button>
+      </form>
+      <p id="aviso-pedido" class="aviso" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>Mi Tiendita · Practica con Node.js y Express</footer>
+</body>
+</html>
