@@ -1,0 +1,6 @@
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><a class="volver" href="/productos">← Volver a productos</a>
+<article class="detalle"><img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"><div><p class="etiqueta">Detalle del producto</p><h1><%= producto.titulo %></h1><p class="descripcion"><%= producto.descripcion %></p><strong class="precio precio-grande">$<%= Number(producto.precio).toFixed(2) %></strong>
+<%- include('../includes/agregar-al-carrito', { producto: producto }) %></div></article></main>
+<%- include('../includes/end') %>

@@ -1,8 +1,9 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <h1>Su Carrito</h1>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Tu compra</p><h1>Carrito</h1></div></div>
+<% if (productos.length > 0) { %><section class="lista-carrito">
+<% productos.forEach((producto) => { %><article class="fila-carrito"><img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"><div class="fila-info"><h3><%= producto.titulo %></h3><p>Cantidad: <%= producto.cant %></p><span>$<%= Number(producto.precio).toFixed(2) %> por unidad</span></div>
+<form action="/eliminar-articulo-carrito" method="POST"><input type="hidden" name="idProducto" value="<%= producto.id %>"><button class="boton boton-peligro" type="submit">Quitar</button></form></article><% }); %>
+</section><div class="resumen"><span>Total</span><strong>$<%= Number(precioTotal).toFixed(2) %></strong></div><a class="boton boton-principal" href="/comprar-ahora">Continuar compra</a>
+<% } else { %><div class="vacio"><h2>Tu carrito esta vacio</h2><p>Agrega productos para verlos aqui.</p><a href="/productos">Explorar productos</a></div><% } %></main>
+<%- include('../includes/end') %>

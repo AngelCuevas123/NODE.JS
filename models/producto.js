@@ -1,37 +1,53 @@
-const fs = require('fs/promises');
+const fs = require('fs');
 const path = require('path');
-const archivo = path.join(__dirname, '..', 'datos', 'productos.json');
+const ruta = path.join(path.dirname(process.mainModule.filename), 'datos', 'productos.json');
 
-async function leer() {
-  try { return JSON.parse(await fs.readFile(archivo, 'utf8')); }
-  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
-}
-async function escribir(productos) {
-  await fs.mkdir(path.dirname(archivo), { recursive: true });
-  await fs.writeFile(archivo, JSON.stringify(productos, null, 2), 'utf8');
-}
+const getProductosDesdeArchivo = (cb) => {
+  fs.readFile(ruta, (error, contenido) => {
+    if (error) return cb([]);
+    try { cb(JSON.parse(contenido)); } catch (errorLectura) { cb([]); }
+  });
+};
 
-class Producto {
-  constructor(titulo, imagen, descripcion, precio) {
-    this.id = Date.now().toString() + Math.random().toString(16).slice(2, 6);
+module.exports = class Producto {
+  constructor(id, titulo, urlImagen, descripcion, precio) {
+    this.id = id;
     this.titulo = titulo;
-    this.imagen = imagen;
+    this.urlImagen = urlImagen;
     this.descripcion = descripcion;
     this.precio = Number(precio);
   }
-  static async obtenerTodos() { return leer(); }
-  static async agregar(datos) {
-    const productos = await leer();
-    const nuevo = new Producto(datos.titulo, datos.imagen, datos.descripcion, datos.precio);
-    productos.push(nuevo);
-    await escribir(productos);
-    return nuevo;
+
+  guardar(cb) {
+    getProductosDesdeArchivo((productos) => {
+      if (this.id) {
+        const indice = productos.findIndex((item) => item.id === this.id);
+        if (indice >= 0) productos[indice] = this;
+        else productos.push(this);
+      } else {
+        this.id = Math.random().toString();
+        productos.push(this);
+      }
+      fs.writeFile(ruta, JSON.stringify(productos, null, 2), (error) => { if (cb) cb(error); });
+    });
   }
-  static async eliminar(id) {
-    const productos = await leer();
-    const restantes = productos.filter((producto) => producto.id !== id);
-    await escribir(restantes);
-    return restantes.length !== productos.length;
+
+  static mostrarTodo(cb) { getProductosDesdeArchivo(cb); }
+
+  static encontrarPorId(id, cb) {
+    getProductosDesdeArchivo((productos) => cb(productos.find((item) => item.id === id)));
   }
-}
-module.exports = Producto;
+
+  static borrarPorId(id, cb) {
+    getProductosDesdeArchivo((productos) => {
+      const producto = productos.find((item) => item.id === id);
+      if (!producto) return cb(null);
+      const actualizados = productos.filter((item) => item.id !== id);
+      fs.writeFile(ruta, JSON.stringify(actualizados, null, 2), (error) => {
+        if (error) return cb(error);
+        const Carrito = require('./carrito');
+        Carrito.borrarProducto(id, producto.precio, cb);
+      });
+    });
+  }
+};

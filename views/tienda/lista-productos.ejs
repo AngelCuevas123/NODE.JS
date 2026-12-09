@@ -1,32 +1,9 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <% if (prods.length > 0) { %>
-      <div class="grid">
-        <% for (let producto of prods) { %>
-          <article class="card producto-item">
-            <header class="card__header">
-              <h1 class="producto__titulo"><%= producto.titulo %></h1>
-            </header>
-            <div class="card__image">
-              <img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>">
-            </div>
-            <div class="card__content">
-              <h2 class="producto__precio">$<%= producto.precio %></h2>
-              <p class="producto__descripcion"><%= producto.descripcion %></p>
-            </div>
-            <div class="card__actions">
-              <form action="/agregar-al-carrito" method="POST">
-                <button class="btn" type="submit">Agregar al Carrito</button>
-              </form>
-            </div>
-          </article>
-        <% } %>
-      </div>
-    <% } else { %>
-      <h1>No hay productos que mostrar!</h1>
-    <% } %>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Catalogo</p><h1>Todos los productos</h1></div><span class="contador"><%= productos.length %> productos</span></div>
+<% if (productos.length > 0) { %><section class="rejilla">
+<% productos.forEach((producto) => { %><article class="tarjeta"><a href="/productos/<%= producto.id %>"><img class="imagen-producto" src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"></a><div class="tarjeta-contenido">
+<h3><a href="/productos/<%= producto.id %>"><%= producto.titulo %></a></h3><p class="descripcion"><%= producto.descripcion %></p><strong class="precio">$<%= Number(producto.precio).toFixed(2) %></strong>
+<%- include('../includes/agregar-al-carrito', { producto: producto }) %></div></article><% }); %>
+</section><% } else { %><div class="vacio">Todavia no hay productos registrados.</div><% } %></main>
+<%- include('../includes/end') %>

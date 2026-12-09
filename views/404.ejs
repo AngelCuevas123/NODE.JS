@@ -1,8 +1,4 @@
-<%- include('includes/head.ejs') %>
-</head>
-<body>
-  <%- include('includes/navegacion.ejs') %>
-  <main>
-    <h1>¡Página no encontrada!</h1>
-  </main>
-<%- include('includes/end.ejs') %>
+<%- include('includes/head', { pageTitle: pageTitle }) %>
+<%- include('includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="vacio"><p class="etiqueta">Error 404</p><h1>Pagina no encontrada</h1><p>La direccion que escribiste no existe.</p><a class="boton boton-principal" href="/">Volver a la tienda</a></div></main>
+<%- include('includes/end') %>

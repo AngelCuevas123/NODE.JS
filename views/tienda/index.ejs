@@ -1,32 +1,19 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <% if (prods.length > 0) { %>
-      <div class="grid">
-        <% for (let producto of prods) { %>
-          <article class="card producto-item">
-            <header class="card__header">
-              <h1 class="producto__titulo"><%= producto.titulo %></h1>
-            </header>
-            <div class="card__image">
-              <img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>">
-            </div>
-            <div class="card__content">
-              <h2 class="producto__precio">$<%= producto.precio %></h2>
-              <p class="producto__descripcion"><%= producto.descripcion %></p>
-            </div>
-            <div class="card__actions">
-              <form action="/agregar-al-carrito" method="POST">
-                <button class="btn" type="submit">Agregar al Carrito</button>
-              </form>
-            </div>
-          </article>
-        <% } %>
-      </div>
-    <% } else { %>
-      <h1>No hay productos que mostrar!</h1>
-    <% } %>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor">
+<section class="hero"><p class="etiqueta">Catalogo</p><h1>Encuentra tu siguiente producto</h1><p>Esta tienda muestra informacion guardada desde el servidor en un archivo JSON.</p><a class="boton boton-secundario" href="/productos">Ver todos los productos</a></section>
+<div class="titulo-seccion"><div><p class="etiqueta">Seleccion</p><h2>Productos disponibles</h2></div><a href="/productos">Ver catalogo completo</a></div>
+<% if (productos.length > 0) { %>
+<section class="rejilla">
+<% productos.forEach((producto) => { %>
+<article class="tarjeta"><a href="/productos/<%= producto.id %>"><img class="imagen-producto" src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>"></a><div class="tarjeta-contenido">
+<h3><a href="/productos/<%= producto.id %>"><%= producto.titulo %></a></h3><p class="descripcion"><%= producto.descripcion %></p><strong class="precio">$<%= Number(producto.precio).toFixed(2) %></strong>
+<%- include('../includes/agregar-al-carrito', { producto: producto }) %>
+</div></article>
+<% }); %>
+</section>
+<% } else { %>
+<div class="vacio"><h3>Aun no hay productos</h3><p>Agrega el primero desde administracion.</p><a href="/admin/agregar-producto">Agregar producto</a></div>
+<% } %>
+</main>
+<%- include('../includes/end') %>

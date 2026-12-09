@@ -1,24 +1,8 @@
-<header class="main-header">
-  <nav class="main-header__nav">
-    <ul class="main-header__item-list">
-      <li class="main-header__item">
-        <a class="<%= ruta === '/' ? 'active' : '' %>" href="/">Tienda</a>
-      </li>
-      <li class="main-header__item">
-        <a class="<%= ruta === '/productos' ? 'active' : '' %>" href="/productos">Productos</a>
-      </li>
-      <li class="main-header__item">
-        <a class="<%= ruta === '/carrito' ? 'active' : '' %>" href="/carrito">Carrito</a>
-      </li>
-      <li class="main-header__item">
-        <a class="<%= ruta === '/ordenes' ? 'active' : '' %>" href="/ordenes">Ordenes</a>
-      </li>
-      <li class="main-header__item">
-        <a class="<%= ruta === '/admin/agregar-producto' ? 'active' : '' %>" href="/admin/agregar-producto">Agregar Producto</a>
-      </li>
-      <li class="main-header__item">
-        <a class="<%= ruta === '/admin/productos' ? 'active' : '' %>" href="/admin/productos">Administrar Productos</a>
-      </li>
-    </ul>
-  </nav>
-</header>
+<nav class="navegacion"><div class="contenedor enlaces">
+<a class="<%= path === '/' ? 'activo' : '' %>" href="/">Tienda</a>
+<a class="<%= path === '/productos' ? 'activo' : '' %>" href="/productos">Productos</a>
+<a class="<%= path === '/carrito' ? 'activo' : '' %>" href="/carrito">Carrito</a>
+<a class="<%= path === '/ordenes' ? 'activo' : '' %>" href="/ordenes">Ordenes</a>
+<a class="<%= path.startsWith('/admin/agregar-producto') ? 'activo' : '' %>" href="/admin/agregar-producto">Agregar producto</a>
+<a class="<%= path === '/admin/productos' ? 'activo' : '' %>" href="/admin/productos">Administrar</a>
+</div></nav>

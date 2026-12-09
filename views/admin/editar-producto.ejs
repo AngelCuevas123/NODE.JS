@@ -1,8 +1,11 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <h1>Editar Producto</h1>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Administracion</p><h1>Editar producto</h1></div></div>
+<form class="formulario" action="/admin/editar-producto" method="POST">
+<input type="hidden" name="idProducto" value="<%= producto.id %>">
+<label for="titulo">Titulo</label><input id="titulo" name="titulo" type="text" value="<%= producto.titulo %>" required>
+<label for="urlImagen">URL de la imagen</label><input id="urlImagen" name="urlImagen" type="url" value="<%= producto.urlImagen %>" required>
+<label for="precio">Precio</label><input id="precio" name="precio" type="number" min="0" step="0.01" value="<%= producto.precio %>" required>
+<label for="descripcion">Descripcion</label><textarea id="descripcion" name="descripcion" rows="4" required><%= producto.descripcion %></textarea>
+<button class="boton boton-principal" type="submit">Guardar cambios</button></form></main>
+<%- include('../includes/end') %>

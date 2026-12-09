@@ -1,8 +1,8 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <h1>Comprar Ahora</h1>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Resumen</p><h1>Comprar ahora</h1></div></div>
+<% if (productos.length > 0) { %><div class="panel">
+<% productos.forEach((producto) => { %><div class="resumen-linea"><span><%= producto.titulo %> × <%= producto.cant %></span><strong>$<%= (Number(producto.precio) * producto.cant).toFixed(2) %></strong></div><% }); %>
+<div class="resumen"><span>Total de la compra</span><strong>$<%= Number(precioTotal).toFixed(2) %></strong></div><p class="nota">Esta pantalla presenta el resumen de compra para la practica.</p><a class="boton boton-principal" href="/ordenes">Finalizar demostracion</a>
+</div><% } else { %><div class="vacio">Agrega productos al carrito antes de continuar.</div><% } %></main>
+<%- include('../includes/end') %>

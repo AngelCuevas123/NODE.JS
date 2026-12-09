@@ -1,23 +1,22 @@
 const path = require('path');
 const express = require('express');
-const productosRoutes = require('./routes/productosRoutes');
-const pedidosRoutes = require('./routes/pedidosRoutes');
+const bodyParser = require('body-parser');
+const adminData = require('./routes/admin');
+const tiendaRoutes = require('./routes/tienda');
+const controladorError = require('./controllers/error');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Uso JSON para comunicar el servidor con los archivos JavaScript del navegador.
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/api/productos', productosRoutes);
-app.use('/api/pedidos', pedidosRoutes);
-
-// Si alguien escribe una direccion que no existe, muestro un mensaje sencillo.
-app.use((req, res) => {
-  res.status(404).json({ mensaje: 'La ruta que buscas no existe.' });
-});
+app.use('/admin', adminData.routes);
+app.use(tiendaRoutes);
+app.use(controladorError.get404);
 
 app.listen(PORT, () => {
   console.log(`Servidor listo en http://localhost:${PORT}`);

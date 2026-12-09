@@ -1,34 +1,9 @@
-
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <% if (prods.length > 0) { %>
-      <div class="grid">
-        <% for (let producto of prods) { %>
-          <article class="card producto-item">
-            <header class="card__header">
-              <h1 class="producto__titulo"><%= producto.titulo %></h1>
-            </header>
-            <div class="card__image">
-              <img src="<%= producto.urlImagen %>" alt="<%= producto.titulo %>">
-            </div>
-            <div class="card__content">
-              <h2 class="producto__precio">$<%= producto.precio %></h2>
-              <p class="producto__descripcion"><%= producto.descripcion %></p>
-            </div>
-            <div class="card__actions">
-              <a href="/admin/editar-producto" class="btn">Editar</a>
-              <form action="/admin/borrar-producto" method="POST">
-                <button class="btn" type="submit">Borrar</button>
-              </form>
-            </div>
-          </article>
-        <% } %>
-      </div>
-    <% } else { %>
-      <h1>No hay productos que mostrar!</h1>
-    <% } %>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Administracion</p><h1>Administrar productos</h1></div><a class="boton boton-principal" href="/admin/agregar-producto">Nuevo producto</a></div>
+<% if (productos.length > 0) { %><div class="tabla-contenedor"><table><thead><tr><th>Producto</th><th>Precio</th><th>Acciones</th></tr></thead><tbody>
+<% productos.forEach((producto) => { %><tr><td><div class="producto-tabla"><img src="<%= producto.urlImagen %>" alt=""><span><strong><%= producto.titulo %></strong><small><%= producto.descripcion %></small></span></div></td><td>$<%= Number(producto.precio).toFixed(2) %></td><td class="acciones">
+<a class="boton boton-secundario" href="/admin/editar-producto/<%= producto.id %>?editar=true">Editar</a>
+<form action="/admin/borrar-producto" method="POST" onsubmit="return confirm('¿Deseas borrar este producto?')"><input type="hidden" name="idProducto" value="<%= producto.id %>"><button class="boton boton-peligro" type="submit">Borrar</button></form>
+</td></tr><% }); %></tbody></table></div><% } else { %><div class="vacio"><h2>No hay productos registrados</h2><p>Usa el boton de nuevo producto para comenzar.</p></div><% } %></main>
+<%- include('../includes/end') %>

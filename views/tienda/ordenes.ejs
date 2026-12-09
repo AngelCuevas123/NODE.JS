@@ -1,8 +1,5 @@
-<%- include('../includes/head.ejs') %>
-</head>
-<body>
-  <%- include('../includes/navegacion.ejs') %>
-  <main>
-    <h1>No tiene ordenes...</h1>
-  </main>
-<%- include('../includes/end.ejs') %>
+<%- include('../includes/head', { pageTitle: pageTitle }) %>
+<%- include('../includes/navegacion', { path: path }) %>
+<main class="contenedor pagina"><div class="titulo-seccion"><div><p class="etiqueta">Actividad</p><h1>Ordenes</h1></div></div>
+<div class="vacio"><h2>Historial de ordenes</h2><p>Esta seccion queda preparada para agregar el registro de compras en un siguiente ejercicio.</p></div></main>
+<%- include('../includes/end') %>
