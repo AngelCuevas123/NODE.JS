@@ -1,0 +1,20 @@
+:root{--azul:#213a81;--rosa:#ba4078;--fondo:#f4f6fb;--texto:#20283a;--suave:#68738a;--borde:#e4e8f1}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.barra{min-height:72px;padding:0 max(6%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;background:white;border-bottom:1px solid var(--borde)}
+.marca{color:var(--azul);font-size:21px;font-weight:800}nav{display:flex;gap:22px;color:var(--suave);font-size:14px}nav a:hover,.enlace{color:var(--rosa)}
+.contenedor{width:min(1120px,88%);margin:36px auto 70px}.presentacion{min-height:230px;padding:42px;display:flex;align-items:center;justify-content:space-between;border-radius:22px;color:white;background:linear-gradient(120deg,var(--azul),#4264b6)}
+.presentacion h1{max-width:520px;margin:8px 0;font-size:clamp(30px,5vw,46px)}.presentacion p{color:#e4eaff}.bolsa{font-size:66px;padding:20px}
+.etiqueta{color:var(--rosa);font-size:11px;font-weight:800;letter-spacing:2px}.presentacion .etiqueta{color:#c8d6ff}
+.seccion{margin-top:36px;padding:28px;background:white;border:1px solid var(--borde);border-radius:18px}h1{font-size:32px}h2{margin:0 0 8px;font-size:23px}
+.encabezado-seccion{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.contador{color:var(--suave);font-size:13px}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.producto{overflow:hidden;border:1px solid var(--borde);border-radius:14px;background:white}
+.producto img{width:100%;height:155px;object-fit:cover;background:#eef1f7}.producto-contenido{padding:16px}.producto h3{margin:0 0 8px}.producto p{min-height:38px;color:var(--suave);font-size:13px;line-height:1.5}
+.precio{color:var(--azul);font-size:19px;font-weight:800}button{border:0;border-radius:9px;padding:12px 17px;background:var(--azul);color:white;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.12)}
+.producto button{width:100%;margin-top:12px}.formulario{display:grid;gap:16px;max-width:620px;margin-top:22px}.formulario label{display:grid;gap:7px;color:#414b60;font-size:13px;font-weight:700}
+input,textarea{width:100%;padding:12px 13px;border:1px solid #dce1eb;border-radius:9px;color:var(--texto);font:inherit;font-weight:400}input:focus,textarea:focus{outline:2px solid #c8d5ff;border-color:var(--azul)}
+.pedido-form{grid-template-columns:1fr 1fr;max-width:none}.pedido-form button{grid-column:1/-1}.carrito-seccion{margin-bottom:40px}
+.carrito-vacio,.mensaje{padding:18px;color:var(--suave);background:#f7f8fb;border-radius:10px}.item-carrito,.fila-admin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--borde)}
+.item-carrito small{color:var(--suave)}.item-carrito button,.fila-admin button{background:#fff0f4;color:#a52d5e;padding:8px 11px}.total-linea{display:flex;justify-content:flex-end;margin-top:18px;font-size:18px}
+.aviso{margin-top:14px;color:var(--rosa);font-weight:700}.lista-admin,.lista-pedidos{display:grid;gap:8px;margin-top:18px}.fila-admin span{flex:1}
+.tarjeta-pedido{padding:18px;border:1px solid var(--borde);border-radius:12px}.tarjeta-pedido p{margin:7px 0;color:var(--suave)}footer{padding:24px;text-align:center;color:var(--suave);font-size:12px}
+@media(max-width:650px){.barra{padding:18px 6%;align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap;gap:14px}.presentacion{padding:28px}.bolsa{display:none}.seccion{padding:20px}.pedido-form{grid-template-columns:1fr}}
